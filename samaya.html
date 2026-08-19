@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Samaya Production | Photo & Video Studio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Cormorant Garamond & Karla -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Karla:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Karla', 'sans-serif'],
+                    },
+                    colors: {
+                        warmDark: '#161312',
+                        warmCard: '#211D1B',
+                        warmCream: '#F5F2EB',
+                        warmMuted: '#BDB3AC',
+                        crimson: {
+                            600: '#9E2A2B',
+                            700: '#822122',
+                        },
+                        studioGold: '#D4AF37'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #161312;
+            color: #F5F2EB;
+            font-family: 'Karla', sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .editorial-card {
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(245, 242, 235, 0.08);
+        }
+        .hero-overlay {
+            background: linear-gradient(180deg, rgba(22,19,18,0.4) 0%, rgba(22,19,18,0.85) 75%, #161312 100%);
+        }
+        .filter-btn.active {
+            color: #D4AF37;
+            border-bottom: 2px solid #D4AF37;
+        }
+        /* Custom scrollbars for high responsiveness on mobile horizontally */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-900 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-warmDark/95 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Studio Logo & Name -->
+            <a href="#" class="flex items-center gap-2.5 sm:gap-3">
+                <div id="logo-container" class="w-9 h-9 sm:w-12 sm:h-12 rounded-full overflow-hidden flex items-center justify-center bg-warmCard border border-white/15 flex-shrink-0">
+                    <img id="site-logo" src="" alt="Samaya Production Logo" class="w-full h-full object-cover hidden">
+                    <i id="logo-fallback" class="fa-solid fa-camera text-studioGold text-sm sm:text-base"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-lg sm:text-2xl font-semibold tracking-wide text-warmCream leading-none">Samaya Production</span>
+                    <span class="text-[8px] sm:text-[9px] tracking-[0.2em] sm:tracking-[0.25em] text-warmMuted uppercase mt-1">PHOTO & VIDEO STUDIO</span>
+                </div>
+            </a>
+
+            <!-- Right Header Actions -->
+            <div class="flex items-center gap-2.5 sm:gap-4">
+                <a href="tel:9815060001" aria-label="Call Us" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 flex items-center justify-center text-warmCream hover:border-warmCream transition">
+                    <i class="fa-solid fa-phone text-xs sm:text-sm"></i>
+                </a>
+                <button onclick="toggleMobileNav()" aria-label="Open Menu" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 flex items-center justify-center text-warmCream hover:border-warmCream transition">
+                    <i class="fa-solid fa-bars text-sm sm:text-base"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-nav" class="fixed inset-x-0 top-16 sm:top-20 z-30 bg-warmDark/98 backdrop-blur-lg border-b border-white/10 p-6 space-y-4 hidden transition-all shadow-2xl">
+        <nav class="flex flex-col space-y-4 font-serif text-xl tracking-wide text-warmCream">
+            <a href="#services" onclick="toggleMobileNav()" class="hover:text-studioGold transition">Services Offered</a>
+            <a href="#portfolio" onclick="toggleMobileNav()" class="hover:text-studioGold transition">Featured Photography</a>
+            <a href="#booking" onclick="toggleMobileNav()" class="hover:text-studioGold transition">Book Your Event</a>
+            <a href="#contact" onclick="toggleMobileNav()" class="hover:text-studioGold transition">Contact & Studio Map</a>
+            <div class="pt-3 border-t border-white/10">
+                <button onclick="toggleMobileNav(); openAdminModal();" class="text-xs font-sans text-warmMuted hover:text-warmCream flex items-center gap-2">
+                    <i class="fa-solid fa-lock text-[10px]"></i> Admin Portal
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Editorial Hero Section -->
+    <section class="relative min-h-[85vh] sm:min-h-[90vh] pt-24 pb-16 flex items-end justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1600&q=80" alt="Nepal Wedding Shooting" class="w-full h-full object-cover object-center opacity-45">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 relative z-10 text-center">
+            <span class="text-[10px] sm:text-xs tracking-[0.25em] font-sans uppercase text-studioGold mb-3 block">BHADRAPUR, NEPAL</span>
+            
+            <h1 class="font-serif text-3xl sm:text-6xl lg:text-7xl font-normal tracking-tight text-warmCream mb-4 sm:mb-6 leading-[1.15] sm:leading-[1.1]">
+                Your day, <br/>
+                <span class="italic font-light">remembered exactly</span> <br/>
+                as it felt.
+            </h1>
+
+            <p class="max-w-xl mx-auto text-warmMuted text-xs sm:text-sm font-light mb-8 leading-relaxed">
+                Samaya Production is a full-service photo and video studio covering weddings, pre-wedding shoots, bratabandha, baby showers, pasni and every celebration across Jhapa and beyond.
+            </p>
+
+            <div class="flex items-center justify-center">
+                <a href="#booking" class="w-full sm:w-auto px-8 py-3.5 rounded-md bg-crimson-600 hover:bg-crimson-700 text-warmCream text-xs font-semibold tracking-wider transition shadow-lg text-center">
+                    Book your date
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Strip -->
+    <section id="services" class="py-12 border-t border-white/10 bg-warmDark">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="editorial-card p-5 rounded-lg flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-studioGold text-sm flex-shrink-0">
+                        <i class="fa-regular fa-heart"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-lg sm:text-xl font-medium text-warmCream">Weddings & Receptions</h3>
+                        <p class="text-xs text-warmMuted font-light mt-0.5">Full day coverage, ritual details, and traditional photo albums.</p>
+                    </div>
+                </div>
+
+                <div class="editorial-card p-5 rounded-lg flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-studioGold text-sm flex-shrink-0">
+                        <i class="fa-solid fa-film"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-lg sm:text-xl font-medium text-warmCream">Cinematic Highlight Films</h3>
+                        <p class="text-xs text-warmMuted font-light mt-0.5">4K video recording, professional editing, and short clips.</p>
+                    </div>
+                </div>
+
+                <div class="editorial-card p-5 rounded-lg flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-studioGold text-sm flex-shrink-0">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-lg sm:text-xl font-medium text-warmCream">Pasni, Baby Shower & Cultural</h3>
+                        <p class="text-xs text-warmMuted font-light mt-0.5">Rice feeding, baby showers, Bratabandha, birthdays, and portraits.</p>
+                    </div>
+                </div>
+
+                <div class="editorial-card p-5 rounded-lg flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-studioGold text-sm flex-shrink-0">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-lg sm:text-xl font-medium text-warmCream">Pre-Wedding & Outdoor Shoots</h3>
+                        <p class="text-xs text-warmMuted font-light mt-0.5">Scenic location photography and concept storytelling videos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Elegant Photo Gallery Section -->
+    <section id="portfolio" class="py-16 border-t border-white/10 bg-warmDark">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-6">
+                <div>
+                    <span class="text-[10px] tracking-[0.25em] text-studioGold uppercase block mb-1">SELECTED WORK</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-normal text-warmCream">Featured Photography</h2>
+                </div>
+
+                <div class="flex items-center gap-4 text-xs tracking-wider uppercase font-sans text-warmMuted overflow-x-auto no-scrollbar pb-2 border-b border-white/10 md:border-b-0 whitespace-nowrap">
+                    <button onclick="filterCategory('All')" class="filter-btn active pb-1 transition hover:text-warmCream" id="filter-All">All Photos</button>
+                    <button onclick="filterCategory('Wedding')" class="filter-btn pb-1 transition hover:text-warmCream" id="filter-Wedding">Weddings</button>
+                    <button onclick="filterCategory('Cultural')" class="filter-btn pb-1 transition hover:text-warmCream" id="filter-Cultural">Cultural</button>
+                    <button onclick="filterCategory('Pre-Wedding')" class="filter-btn pb-1 transition hover:text-warmCream" id="filter-Pre-Wedding">Pre-Wedding</button>
+                </div>
+            </div>
+
+            <div id="portfolio-masonry" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                <!-- Dynamically Populated via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal for Photo Preview -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4 hidden" onclick="closeLightbox()">
+        <button onclick="closeLightbox()" aria-label="Close Lightbox" class="absolute top-4 right-4 sm:top-6 sm:right-6 text-warmCream hover:text-studioGold text-2xl z-50 p-2">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="max-w-4xl max-h-[85vh] p-2 flex flex-col items-center justify-center" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Gallery Image" class="max-h-[70vh] sm:max-h-[75vh] w-auto object-contain rounded border border-white/10 shadow-2xl">
+            <div class="mt-4 text-center">
+                <h3 id="lightbox-title" class="font-serif text-xl sm:text-2xl text-warmCream"></h3>
+                <p id="lightbox-cat" class="text-[10px] sm:text-xs text-studioGold uppercase tracking-widest mt-1"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Section -->
+    <section id="booking" class="py-16 border-t border-white/10 bg-warmCard/40">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6">
+            <div class="editorial-card p-5 sm:p-10 rounded-xl">
+                <div class="text-center mb-6 sm:mb-8">
+                    <span class="text-[10px] tracking-[0.25em] text-studioGold uppercase block mb-1">RESERVATIONS</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-normal text-warmCream">Reserve Your Event</h2>
+                    <p class="text-warmMuted text-xs mt-1 font-light">Direct submission sends your booking details straight to Samaya Production via WhatsApp.</p>
+                </div>
+
+                <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[11px] font-sans tracking-wider text-warmMuted uppercase mb-1">Your Name *</label>
+                            <input type="text" id="book-name" required placeholder="Full Name" class="w-full bg-warmDark border border-white/10 rounded-md px-3.5 py-2.5 text-warmCream text-xs focus:outline-none focus:border-studioGold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-sans tracking-wider text-warmMuted uppercase mb-1">Contact Number *</label>
+                            <input type="tel" id="book-phone" required placeholder="Phone Number" class="w-full bg-warmDark border border-white/10 rounded-md px-3.5 py-2.5 text-warmCream text-xs focus:outline-none focus:border-studioGold">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[11px] font-sans tracking-wider text-warmMuted uppercase mb-1">Function Type *</label>
+                            <select id="book-event" required class="w-full bg-warmDark border border-white/10 rounded-md px-3.5 py-2.5 text-warmCream text-xs focus:outline-none focus:border-studioGold">
+                                <option value="">Choose Function</option>
+                                <option value="Wedding / Marriage">Wedding / Marriage</option>
+                                <option value="Pre-Wedding Shoot">Pre-Wedding Shoot</option>
+                                <option value="Pasni (Rice Feeding)">Pasni (Rice Feeding)</option>
+                                <option value="Baby Shower">Baby Shower</option>
+                                <option value="Bratabandha">Bratabandha</option>
+                                <option value="Birthday / Celebration">Birthday / Celebration</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-sans tracking-wider text-warmMuted uppercase mb-1">Event Date *</label>
+                            <input type="date" id="book-date" required class="w-full bg-warmDark border border-white/10 rounded-md px-3.5 py-2.5 text-warmCream text-xs focus:outline-none focus:border-studioGold">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-sans tracking-wider text-warmMuted uppercase mb-1">Location / Venue</label>
+                        <input type="text" id="book-location" placeholder="e.g. Bhadrapur-5, Jhapa" class="w-full bg-warmDark border border-white/10 rounded-md px-3.5 py-2.5 text-warmCream text-xs focus:outline-none focus:border-studioGold">
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-sans tracking-wider text-warmMuted uppercase mb-1">Notes or Special Requirements</label>
+                        <textarea id="book-notes" rows="3" placeholder="Tell us about album preferences or video details..." class="w-full bg-warmDark border border-white/10 rounded-md px-3.5 py-2.5 text-warmCream text-xs focus:outline-none focus:border-studioGold"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-md bg-crimson-600 hover:bg-crimson-700 text-warmCream text-xs font-semibold tracking-wider transition flex items-center justify-center gap-2 mt-2">
+                        <i class="fa-brands fa-whatsapp text-sm"></i> Send Booking via WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Studio Info & Map Section -->
+    <section id="contact" class="py-16 border-t border-white/10 bg-warmDark">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <div>
+                    <span class="text-[10px] tracking-[0.25em] text-studioGold uppercase block mb-1">VISIT OUR STUDIO</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-warmCream mb-6">Samaya Production</h2>
+
+                    <div class="space-y-4 text-xs font-light">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-user-gear text-studioGold mt-0.5"></i>
+                            <div>
+                                <p class="text-warmCream font-medium">Studio Managers</p>
+                                <p class="text-warmMuted mt-0.5">Raju Dahal: <a href="tel:9815060001" class="text-warmCream underline">9815060001</a></p>
+                                <p class="text-warmMuted">Bsnu Kharel: <a href="tel:9803455307" class="text-warmCream underline">9803455307</a></p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-studioGold mt-0.5"></i>
+                            <div>
+                                <p class="text-warmCream font-medium">Studio Address & Plus Code</p>
+                                <p class="text-warmMuted mt-0.5">H35J+4W9, Bhadrapur 57200, Nepal</p>
+                                <a href="https://www.google.com/maps/place/Samaya+Production/@26.5578714,88.0822615,21z/data=!4m6!3m5!1s0x39e5af0018ad3f43:0xc1dd8e95221c1f57!8m2!3d26.5577764!4d88.0823521!16s%2Fg%2F11w2_3m2px" target="_blank" class="inline-flex items-center gap-1 text-studioGold hover:underline mt-1">
+                                    Open in Google Maps <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-share-nodes text-studioGold mt-0.5"></i>
+                            <div>
+                                <p class="text-warmCream font-medium">Social Channels</p>
+                                <div class="flex gap-4 mt-1">
+                                    <a href="https://www.facebook.com/share/198drhkbNL/" target="_blank" class="text-warmMuted hover:text-warmCream transition"><i class="fa-brands fa-facebook text-sm"></i> Facebook</a>
+                                    <a href="https://youtube.com/@samayabdp?si=1pRykFvdiL42adL7" target="_blank" class="text-warmMuted hover:text-warmCream transition"><i class="fa-brands fa-youtube text-sm"></i> YouTube</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Map Embed -->
+                <div class="editorial-card p-2 rounded-xl overflow-hidden h-64 sm:h-80 relative group">
+                    <iframe 
+                        title="Samaya Production Google Maps Location"
+                        class="w-full h-full rounded-lg border-0 opacity-85 group-hover:opacity-100 transition duration-300"
+                        src="https://maps.google.com/maps?q=26.5578714,88.0822615&hl=en&z=19&output=embed" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                    <a href="https://www.google.com/maps/place/Samaya+Production/@26.5578714,88.0822615,21z/data=!4m6!3m5!1s0x39e5af0018ad3f43:0xc1dd8e95221c1f57!8m2!3d26.5577764!4d88.0823521!16s%2Fg%2F11w2_3m2px" 
+                       target="_blank" 
+                       class="absolute bottom-3 right-3 bg-warmDark/90 hover:bg-warmDark text-warmCream text-[10px] sm:text-[11px] px-3 py-1.5 rounded-md border border-white/20 backdrop-blur-md transition shadow-md flex items-center gap-1.5">
+                        <i class="fa-solid fa-map-pin text-studioGold"></i> Open Samaya Production Map
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-white/10 text-center text-xs text-warmMuted font-light">
+        <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p>© <span id="current-year"></span> Samaya Production. All Rights Reserved.</p>
+            <button onclick="openAdminModal()" class="text-[11px] text-warmMuted hover:text-warmCream flex items-center gap-1">
+                <i class="fa-solid fa-lock text-[9px]"></i> Admin Login
+            </button>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Action -->
+    <a href="https://wa.me/9779841348111?text=Hello%20Samaya%20Production,%20I%20am%20interested%20in%20your%20services." 
+       target="_blank" 
+       aria-label="Chat on WhatsApp"
+       class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xl shadow-2xl hover:scale-105 active:scale-95 transition">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="editorial-card bg-warmDark w-full max-w-sm p-6 rounded-xl relative">
+            <button onclick="closeAdminModal()" aria-label="Close Admin Modal" class="absolute top-4 right-4 text-warmMuted hover:text-warmCream">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+            <div class="text-center mb-5">
+                <h3 class="font-serif text-2xl text-warmCream">Admin Portal</h3>
+                <p class="text-xs text-warmMuted">Log in to manage studio branding & gallery</p>
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+                <div>
+                    <label class="block text-[10px] uppercase tracking-wider text-warmMuted mb-1">Password</label>
+                    <input type="password" id="admin-pass" required placeholder="Enter password" class="w-full bg-warmCard border border-white/10 rounded-md px-3 py-2 text-warmCream text-xs focus:outline-none focus:border-studioGold">
+                </div>
+                <p id="admin-login-error" class="text-xs text-red-400 hidden">Incorrect password. Please try again.</p>
+                <button type="submit" class="w-full py-2.5 rounded-md bg-crimson-600 hover:bg-crimson-700 text-warmCream text-xs font-semibold tracking-wider transition">
+                    Access Dashboard
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD MODAL -->
+    <div id="admin-dashboard-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 hidden overflow-y-auto">
+        <div class="editorial-card bg-warmDark w-full max-w-3xl p-5 sm:p-6 rounded-xl my-6 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+                <div>
+                    <h3 class="font-serif text-2xl text-warmCream">Studio Control Panel</h3>
+                    <p class="text-xs text-warmMuted">Manage logo and photo gallery settings</p>
+                </div>
+                <button onclick="closeAdminDashboard()" class="px-3 py-1.5 rounded-md border border-red-500/30 text-red-400 hover:bg-red-500 hover:text-white text-xs transition">
+                    Exit
+                </button>
+            </div>
+
+            <!-- LOGO MANAGEMENT SECTION -->
+            <div class="bg-warmCard/60 p-4 rounded-lg border border-white/10 mb-6">
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-studioGold mb-3">Update Studio Logo</h4>
+                <form onsubmit="handleLogoUpdate(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-[10px] text-warmMuted mb-1">Logo Image URL</label>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="url" id="admin-logo-url" placeholder="https://example.com/logo.png" class="flex-1 bg-warmDark border border-white/10 rounded-md px-3 py-2 text-warmCream text-xs focus:outline-none">
+                            <div class="flex gap-2">
+                                <button type="submit" class="flex-1 sm:flex-none px-4 py-2 rounded-md bg-studioGold hover:bg-yellow-600 text-warmDark text-xs font-semibold transition">
+                                    Save
+                                </button>
+                                <button type="button" onclick="removeLogo()" class="flex-1 sm:flex-none px-3 py-2 rounded-md border border-red-500/30 text-red-400 hover:bg-red-500 hover:text-white text-xs transition">
+                                    Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- GALLERY ADD ITEM FORM -->
+            <div class="bg-warmCard/60 p-4 rounded-lg border border-white/10 mb-6">
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-studioGold mb-3">Add New Photo to Showcase</h4>
+                <form onsubmit="handleAddItem(event)" class="space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[10px] text-warmMuted mb-1">Title / Description</label>
+                            <input type="text" id="new-item-title" required placeholder="e.g. Traditional Wedding Rituals" class="w-full bg-warmDark border border-white/10 rounded-md px-3 py-2 text-warmCream text-xs focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-warmMuted mb-1">Category</label>
+                            <select id="new-item-category" required class="w-full bg-warmDark border border-white/10 rounded-md px-3 py-2 text-warmCream text-xs focus:outline-none">
+                                <option value="Wedding">Wedding</option>
+                                <option value="Cultural">Cultural</option>
+                                <option value="Pre-Wedding">Pre-Wedding</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] text-warmMuted mb-1">Image URL</label>
+                        <input type="url" id="new-item-url" required placeholder="https://images.unsplash.com/..." class="w-full bg-warmDark border border-white/10 rounded-md px-3 py-2 text-warmCream text-xs focus:outline-none">
+                    </div>
+
+                    <button type="submit" class="px-4 py-2 rounded-md bg-crimson-600 hover:bg-crimson-700 text-warmCream text-xs font-medium w-full sm:w-auto">
+                        Add Photo
+                    </button>
+                </form>
+            </div>
+
+            <!-- Existing Gallery Items -->
+            <div>
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-warmMuted mb-3">Current Gallery Images</h4>
+                <div id="admin-items-list" class="space-y-2">
+                    <!-- JavaScript List -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        const defaultPortfolio = [
+            {
+                id: 1,
+                title: "Royal Bride & Groom Ceremony",
+                category: "Wedding",
+                imageUrl: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80",
+                aspect: "aspect-[4/5]"
+            },
+            {
+                id: 2,
+                title: "Romantic Sunset Pre-Wedding",
+                category: "Pre-Wedding",
+                imageUrl: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80",
+                aspect: "aspect-[16/10]"
+            },
+            {
+                id: 3,
+                title: "Sacred Pasni Celebration Details",
+                category: "Cultural",
+                imageUrl: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1200&q=80",
+                aspect: "aspect-[4/5]"
+            },
+            {
+                id: 4,
+                title: "Bratabandha Cultural Portraits",
+                category: "Cultural",
+                imageUrl: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1200&q=80",
+                aspect: "aspect-[4/5]"
+            },
+            {
+                id: 5,
+                title: "Traditional Mala & Varamala Moments",
+                category: "Wedding",
+                imageUrl: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
+                aspect: "aspect-[16/10]"
+            },
+            {
+                id: 6,
+                title: "Scenic Outdoor Couple Shoot",
+                category: "Pre-Wedding",
+                imageUrl: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=80",
+                aspect: "aspect-[4/5]"
+            }
+        ];
+
+        let currentFilter = 'All';
+
+        function toggleMobileNav() {
+            document.getElementById('mobile-nav').classList.toggle('hidden');
+        }
+
+        // --- Logo Management ---
+        function loadLogo() {
+            const logoUrl = localStorage.getItem('samaya_studio_logo');
+            const imgEl = document.getElementById('site-logo');
+            const fallbackEl = document.getElementById('logo-fallback');
+            const adminInput = document.getElementById('admin-logo-url');
+
+            if (logoUrl) {
+                imgEl.src = logoUrl;
+                imgEl.classList.remove('hidden');
+                fallbackEl.classList.add('hidden');
+                if (adminInput) adminInput.value = logoUrl;
+            } else {
+                imgEl.classList.add('hidden');
+                fallbackEl.classList.remove('hidden');
+                if (adminInput) adminInput.value = '';
+            }
+        }
+
+        function handleLogoUpdate(e) {
+            e.preventDefault();
+            const url = document.getElementById('admin-logo-url').value.trim();
+            if (url) {
+                localStorage.setItem('samaya_studio_logo', url);
+                loadLogo();
+                alert('Logo updated successfully!');
+            }
+        }
+
+        function removeLogo() {
+            localStorage.removeItem('samaya_studio_logo');
+            loadLogo();
+            alert('Logo removed.');
+        }
+
+        // --- Portfolio Management ---
+        function getPortfolioItems() {
+            const saved = localStorage.getItem('samaya_editorial_photos');
+            if (saved) return JSON.parse(saved);
+            localStorage.setItem('samaya_editorial_photos', JSON.stringify(defaultPortfolio));
+            return defaultPortfolio;
+        }
+
+        function filterCategory(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.getElementById(`filter-${category}`);
+            if(activeBtn) activeBtn.classList.add('active');
+            renderPortfolio();
+        }
+
+        function renderPortfolio() {
+            const masonry = document.getElementById('portfolio-masonry');
+            let items = getPortfolioItems();
+            
+            if (currentFilter !== 'All') {
+                items = items.filter(item => item.category === currentFilter);
+            }
+
+            masonry.innerHTML = '';
+
+            items.forEach((item, index) => {
+                const card = document.createElement('div');
+                const aspectClass = item.aspect || (index % 3 === 0 ? 'aspect-[4/5]' : 'aspect-[16/11]');
+                
+                card.className = `editorial-card rounded-xl overflow-hidden group cursor-pointer relative transition duration-500 hover:border-studioGold/40`;
+                card.onclick = () => openLightbox(item.imageUrl, item.title, item.category);
+
+                card.innerHTML = `
+                    <div class="relative w-full ${aspectClass} overflow-hidden bg-warmCard">
+                        <img src="${item.imageUrl}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-700 ease-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-warmDark via-warmDark/20 to-transparent opacity-60 group-hover:opacity-80 transition duration-300"></div>
+                        
+                        <div class="absolute top-3 left-3 sm:top-4 sm:left-4">
+                            <span class="px-2.5 py-1 rounded-full bg-warmDark/80 text-studioGold text-[8px] sm:text-[9px] font-sans tracking-widest uppercase border border-white/10 backdrop-blur-md">
+                                ${item.category}
+                            </span>
+                        </div>
+
+                        <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-5 transform translate-y-1 group-hover:translate-y-0 transition duration-300">
+                            <h3 class="font-serif text-lg sm:text-2xl text-warmCream font-normal leading-tight mb-1">${item.title}</h3>
+                            <p class="text-[9px] sm:text-[10px] text-warmMuted tracking-wider uppercase flex items-center gap-1">
+                                <i class="fa-solid fa-expand text-[8px] sm:text-[9px] text-studioGold"></i> View Photo
+                            </p>
+                        </div>
+                    </div>
+                `;
+                masonry.appendChild(card);
+            });
+        }
+
+        function openLightbox(url, title, category) {
+            document.getElementById('lightbox-img').src = url;
+            document.getElementById('lightbox-title').innerText = title;
+            document.getElementById('lightbox-cat').innerText = category;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        }
+
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('book-name').value;
+            const phone = document.getElementById('book-phone').value;
+            const eventType = document.getElementById('book-event').value;
+            const date = document.getElementById('book-date').value;
+            const location = document.getElementById('book-location').value;
+            const notes = document.getElementById('book-notes').value;
+
+            const message = `Hello Samaya Production,%0A%0AI would like to book Samaya Production for an upcoming function.%0A%0A*Booking Details:*%0A- *Name:* ${encodeURIComponent(name)}%0A- *Phone:* ${encodeURIComponent(phone)}%0A- *Event:* ${encodeURIComponent(eventType)}%0A- *Date:* ${encodeURIComponent(date)}%0A- *Location:* ${encodeURIComponent(location)}%0A- *Notes:* ${encodeURIComponent(notes)}`;
+
+            window.open(`https://wa.me/9779841348111?text=${message}`, '_blank');
+        }
+
+        // --- Admin Modals ---
+        function openAdminModal() { document.getElementById('admin-login-modal').classList.remove('hidden'); }
+        function closeAdminModal() { 
+            document.getElementById('admin-login-modal').classList.add('hidden'); 
+            document.getElementById('admin-login-error').classList.add('hidden');
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const pass = document.getElementById('admin-pass').value;
+            if (pass === 'S@maya0') {
+                closeAdminModal();
+                openAdminDashboard();
+            } else {
+                document.getElementById('admin-login-error').classList.remove('hidden');
+            }
+        }
+
+        function openAdminDashboard() {
+            renderAdminItems();
+            loadLogo();
+            document.getElementById('admin-dashboard-modal').classList.remove('hidden');
+        }
+
+        function closeAdminDashboard() { document.getElementById('admin-dashboard-modal').classList.add('hidden'); }
+
+        function renderAdminItems() {
+            const list = document.getElementById('admin-items-list');
+            const items = getPortfolioItems();
+            list.innerHTML = '';
+
+            items.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between p-2.5 bg-warmDark rounded-md border border-white/10';
+                row.innerHTML = `
+                    <div class="flex items-center gap-3 overflow-hidden">
+                        <img src="${item.imageUrl}" class="w-10 h-10 rounded object-cover flex-shrink-0">
+                        <div class="truncate">
+                            <p class="text-xs font-serif text-warmCream truncate">${item.title}</p>
+                            <span class="text-[9px] text-studioGold">${item.category}</span>
+                        </div>
+                    </div>
+                    <button onclick="deleteItem(${item.id})" aria-label="Delete Image" class="text-xs text-red-400 hover:text-red-300 p-2 flex-shrink-0">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        function handleAddItem(e) {
+            e.preventDefault();
+            const title = document.getElementById('new-item-title').value;
+            const category = document.getElementById('new-item-category').value;
+            const url = document.getElementById('new-item-url').value;
+
+            const items = getPortfolioItems();
+            items.unshift({ id: Date.now(), title, category, imageUrl: url, aspect: 'aspect-[4/5]' });
+            localStorage.setItem('samaya_editorial_photos', JSON.stringify(items));
+
+            e.target.reset();
+            renderAdminItems();
+            renderPortfolio();
+        }
+
+        function deleteItem(id) {
+            let items = getPortfolioItems().filter(item => item.id !== id);
+            localStorage.setItem('samaya_editorial_photos', JSON.stringify(items));
+            renderAdminItems();
+            renderPortfolio();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').innerText = new Date().getFullYear();
+            loadLogo();
+            renderPortfolio();
+        });
+    </script>
+</body>
+</html>
